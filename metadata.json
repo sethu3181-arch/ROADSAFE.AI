@@ -1,0 +1,6 @@
+{
+  "name": "RoadShield AI",
+  "description": "General-purpose road safety, live GPS navigation, intersection conflict detection, and engineering evaluation platform featuring separate Demo Mode screening datasets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

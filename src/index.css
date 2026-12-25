@@ -1,0 +1,220 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-bg-matte: #101112;
+  --color-bg-charcoal: #1B1D1F;
+  --color-bg-card: #222426;
+  --color-border-subtle: #313438;
+  --color-border-strong: #404449;
+  --color-accent-yellow: #F5D500;
+  --color-accent-gold: #D9B900;
+  --color-ink-main: #F4F4F0;
+  --color-ink-steel: #969B9A;
+  --color-risk-high: #E05252;
+  --color-risk-medium: #E6A23C;
+  --color-risk-low: #40B37E;
+  --color-verify-orange: #EB8242;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #101112;
+    color: #F4F4F0;
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  button, [role="button"], select {
+    cursor: pointer;
+  }
+
+  /* Subtle dark scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #141618;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #33373B;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #484D52;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Industrial panel focus rings */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(245, 213, 0, 0.45);
+}
+
+/* MapLibre GL dark engineering theme overrides */
+.maplibregl-map {
+  font-family: var(--font-sans);
+  background-color: #141618;
+}
+
+.maplibregl-ctrl-group {
+  background-color: rgba(27, 29, 31, 0.94) !important;
+  border: 1px solid #383C40 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45) !important;
+  backdrop-filter: blur(8px);
+}
+
+.maplibregl-ctrl-group button {
+  width: 32px !important;
+  height: 32px !important;
+}
+
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid #313438 !important;
+}
+
+.maplibregl-ctrl-icon {
+  filter: invert(0.92) sepia(0.05) hue-rotate(15deg);
+}
+
+.maplibregl-ctrl-attrib {
+  background-color: rgba(16, 17, 18, 0.78) !important;
+  color: #969B9A !important;
+  font-size: 10px !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: #D9B900 !important;
+}
+
+.maplibregl-popup-content {
+  background-color: #1B1D1F !important;
+  color: #F4F4F0 !important;
+  border: 1px solid #3A3E43 !important;
+  border-radius: 8px !important;
+  padding: 12px 14px !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55) !important;
+  font-family: var(--font-sans);
+}
+
+.maplibregl-popup-tip {
+  border-top-color: #1B1D1F !important;
+  border-bottom-color: #1B1D1F !important;
+}
+
+.maplibregl-popup-close-button {
+  color: #969B9A !important;
+  font-size: 16px !important;
+  right: 6px !important;
+  top: 4px !important;
+}
+
+.maplibregl-popup-close-button:hover {
+  color: #F5D500 !important;
+  background: transparent !important;
+}
+
+/* Leaflet 2D fallback dark theme overrides */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background-color: #141618;
+  z-index: 1;
+}
+
+.leaflet-control-zoom a {
+  background-color: #1B1D1F !important;
+  color: #F4F4F0 !important;
+  border-color: #383C40 !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #2A2D31 !important;
+  color: #F5D500 !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(16, 17, 18, 0.78) !important;
+  color: #969B9A !important;
+}
+
+.leaflet-control-attribution a {
+  color: #D9B900 !important;
+}
+
+.roadshield-tooltip {
+  background: #1B1D1F !important;
+  color: #F4F4F0 !important;
+  border: 1px solid #404449 !important;
+  border-radius: 6px !important;
+  padding: 5px 9px !important;
+  font-size: 12px !important;
+  font-family: var(--font-sans) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5) !important;
+}
+
+.roadshield-tooltip::before {
+  border-top-color: #1B1D1F !important;
+}
+
+/* Crisp light-paper print layout for Report module */
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body,
+  main {
+    background: #FFFFFF !important;
+    color: #111417 !important;
+    color-scheme: light !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+  .print-sheet,
+  .print-sheet * {
+    background: #FFFFFF !important;
+    color: #111417 !important;
+    border-color: #D1D5DB !important;
+    box-shadow: none !important;
+  }
+}
